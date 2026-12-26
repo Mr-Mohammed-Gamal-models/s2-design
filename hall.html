@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#07070a">
+<title>المتحف · Mr. Mohammed Gamal</title>
+<style>
+@font-face{font-family:'Amiri';src:url(fonts/amiri.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Almarai';src:url(fonts/almarai-r.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Almarai';src:url(fonts/almarai-b.woff2) format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#06060a;color:#eee7d8;font-family:'Almarai',system-ui,sans-serif}
+.stage{position:fixed;inset:0;overflow:hidden;perspective:780px;perspective-origin:50% 43%;
+  background:radial-gradient(115% 75% at 50% 47%,#15121c 0%,#0b0a11 48%,#050508 100%);
+  touch-action:none;cursor:grab}
+.world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.pl{position:absolute;left:0;top:0;backface-visibility:hidden}
+.floor{background:
+  repeating-linear-gradient(to bottom,rgba(255,255,255,.035) 0 1px,transparent 1px 150px),
+  linear-gradient(to bottom,#12111a,#1c1824 55%,#0b0a10)}
+.ceil{background:repeating-linear-gradient(to bottom,rgba(255,226,182,.42) 0 7px,rgba(255,226,182,.06) 7px 22px,transparent 22px 560px),linear-gradient(to bottom,#0b0a12,#241f2e)}
+.wallL{background:linear-gradient(to bottom,#1c1826,#131020 58%,#0a0910)}
+.wallR{background:linear-gradient(to bottom,#1c1826,#131020 58%,#0a0910)}
+  .pool{background:radial-gradient(closest-side,rgba(255,206,130,.24),rgba(255,206,130,.05) 55%,transparent 74%)}
+.halo{background:radial-gradient(closest-side,rgba(255,199,120,.20),transparent 72%)}
+.strip{background:linear-gradient(to bottom,rgba(255,240,208,.95),rgba(255,236,200,.2));border-radius:3px;
+  box-shadow:0 0 26px 7px rgba(255,220,170,.20)}
+.tick{background:rgba(206,166,90,.28)}
+.frame{overflow:hidden;background:linear-gradient(158deg,#2b241c,#16121b 62%);border:1px solid #7a5f36;
+  box-shadow:0 0 0 4px #0c0a08,0 0 0 5px #4f3d21,0 0 40px 8px rgba(255,196,110,.13);
+  padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.frame .num{font-family:'Amiri',serif;font-size:14px;letter-spacing:.22em;color:#c9a24a}
+.frame .en{font-family:'Amiri',serif;font-size:25px;line-height:1.12;color:#f6eedd;margin-top:4px;overflow-wrap:break-word}
+.frame .ar{font-size:15px;color:#bda987;margin-top:8px;line-height:1.5}
+.frame .go{font-size:11.5px;color:#8c7a5a;letter-spacing:.05em;padding-top:10px}
+.endw{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(70% 70% at 50% 42%,#33293f,#0e0c14 78%)}
+.endw .u{font-size:11px;letter-spacing:.34em;color:#8f7c52}
+.endw .t{font-family:'Amiri',serif;font-size:32px;line-height:1.15;color:#f2e9d8;margin:10px 0 6px;max-width:600px}
+.endw .a{font-size:15px;color:#a2937a}
+.plinth{background:radial-gradient(70% 70% at 50% 0%,#3a2d1a,#15111a 70%);border:1px solid #9a7439;
+  box-shadow:0 0 0 5px #0b0907,0 0 0 6px #5a4220,0 0 50px 12px rgba(255,190,100,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.plinth .k{font-size:11px;letter-spacing:.3em;color:#c9a24a}
+.plinth .h{font-family:'Amiri',serif;font-size:40px;color:#fbf3e2;margin:4px 0 6px}
+.plinth .s{font-size:13px;color:#ab9a7d;line-height:1.6;max-width:300px}
+.engrave{font-family:'Amiri',serif;font-size:12px;letter-spacing:.24em;color:#7a6746;text-align:center;line-height:1.8}
+.edge{position:fixed;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(5,5,8,.92),transparent 14%,transparent 86%,rgba(5,5,8,.92)),linear-gradient(to bottom,transparent 70%,rgba(5,5,8,.55))}
+.hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.brand{font-size:10px;letter-spacing:.2em;color:#8d8069}
+.brand b{display:block;font-family:'Amiri',serif;font-size:19px;letter-spacing:0;color:#e8dcc2;font-weight:400;margin-top:2px}
+.pill{pointer-events:auto;text-decoration:none;font-size:13px;color:#e9dcc0;background:rgba(24,20,28,.66);
+  border:1px solid rgba(201,162,74,.36);border-radius:999px;padding:8px 16px}
+.bottom{display:flex;flex-direction:column;align-items:center;gap:9px}
+.hint{font-size:12px;color:#9a8d75;transition:opacity .6s}
+.hint.off{opacity:0}
+.walk{pointer-events:auto;user-select:none;font-family:'Almarai',sans-serif;font-weight:700;font-size:17px;
+  color:#1a1408;background:linear-gradient(#f4dba2,#c9a24a);border:0;border-radius:999px;padding:13px 46px;
+  box-shadow:0 10px 28px rgba(201,162,74,.26)}
+.walk:active{transform:translateY(1px)}
+.rail{display:flex;gap:7px}
+.rail i{width:20px;height:2px;background:#3a3340;border-radius:2px;transition:background .4s}
+.rail i.on{background:#c9a24a}
+.sheet{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(4,4,7,.55);opacity:0;pointer-events:none;transition:opacity .26s}
+.sheet.on{opacity:1;pointer-events:auto}
+.card{width:100%;max-width:520px;background:linear-gradient(#1a151b,#0f0d13);border-top:1px solid #4a3a20;
+  border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+  transform:translateY(18px);transition:transform .3s}
+.sheet.on .card{transform:none}
+.card .k{font-size:11px;letter-spacing:.26em;color:#c9a24a}
+.card h2{font-family:'Amiri',serif;font-size:27px;line-height:1.12;margin:8px 0 4px;color:#f6eddd;font-weight:400}
+.card .ar{font-size:16px;color:#bfae8c;margin-bottom:12px}
+.card p{font-size:15px;line-height:1.75;color:#ddd2bd;margin:0 0 12px}
+.words{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.words span{font-size:13.5px;color:#e6d9be;background:#221c26;border:1px solid #362d3a;border-radius:10px;padding:9px 12px}
+.opts{display:flex;flex-direction:column;gap:9px;margin:14px 0}
+.opt{text-align:right;font-family:'Almarai',sans-serif;font-size:16px;color:#f0e6d2;background:#221c26;
+  border:1px solid #3a3040;border-radius:12px;padding:13px 14px}
+.opt.ok{background:#1d2a20;border-color:#4f7a55;color:#d8f0da}
+.opt.no{background:#2a1d1d;border-color:#7a4f4f;color:#f0d8d8}
+.why{font-size:14px;line-height:1.7;color:#c9bd9f;background:#1b1620;border-right:3px solid #c9a24a;
+  padding:12px 14px;border-radius:8px;margin-top:6px}
+.close{width:100%;margin-top:14px;background:#241d28;color:#e6d9be;border:1px solid #3d3348;border-radius:12px;
+  padding:13px;font-family:'Almarai',sans-serif;font-size:15px}
+.sig{position:fixed;bottom:calc(5px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;
+  font-size:10px;letter-spacing:.14em;color:#4a4238;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="world" id="world"></div>
+  <div class="edge"></div>
+  <div class="hud">
+    <div class="top">
+      <div class="brand">GALLERY 01<b>المتحف</b></div>
+      <a class="pill" href="index.html">تغيير</a>
+    </div>
+    <div class="bottom">
+      <div class="rail" id="rail"><i></i><i></i><i></i><i></i></div>
+      <div class="hint" id="hint">اسحب لفوق تمشي</div>
+      <button class="walk" id="walk">امشي</button>
+    </div>
+  </div>
+  <div class="sheet" id="sheet"><div class="card" id="card"></div></div>
+</div>
+<div class="sig">Mr. Mohammed Gamal</div>
+<script>
+(function(){
+  var W=286, EYE=150, CEIL=290, LEN=4200, ENDZ=-3560, MAXZ=2560;
+  var world=document.getElementById('world'), stage=document.getElementById('stage');
+  var R=Math.PI/180;
+
+  function M(px,py,pz,rx,ry){
+    var cx=Math.cos(rx),sx=Math.sin(rx),cy=Math.cos(ry),sy=Math.sin(ry);
+    var r11=cy, r12=sy*sx, r13=sy*cx;
+    var r21=0,  r22=cx,    r23=-sx;
+    var r31=-sy,r32=cy*sx, r33=cy*cx;
+    return 'matrix3d('+[r11,r21,r31,0, r12,r22,r32,0, r13,r23,r33,0, px,py,pz,1].join(',')+')';
+  }
+  function plane(cls,w,h,px,py,pz,rx,ry,html){
+    var d=document.createElement('div');
+    d.className='pl '+cls;
+    d.style.width=w+'px'; d.style.height=h+'px';
+    d.style.transform=M(px-w/2,py-h/2,pz,rx||0,ry||0);
+    if(html) d.innerHTML=html;
+    world.appendChild(d);
+    return d;
+  }
+
+  var WY=EYE-(EYE+CEIL)/2;
+  plane('floor',1100,LEN,0,EYE,-LEN/2,R*90,0);
+  plane('ceil',1100,LEN,0,-CEIL,-LEN/2,-R*90,0);
+  plane('wallL',LEN,440,-W,WY,-LEN/2,0,R*90);
+  plane('wallR',LEN,440,W,WY,-LEN/2,0,-R*90);
+  plane('endw',860,640,0,EYE-(EYE+CEIL)/2,ENDZ,0,0,
+    '<div class="u">UNIT 01</div><div class="t">Living Well in a Complex World</div><div class="a">العيش الجيد في عالم معقّد</div>');
+
+  for(var z2=-140; z2>-ENDZ; z2-=280){ plane('tick',170,2,0,EYE-1,z2,R*90,0); }
+
+  var LESSONS=[
+    {n:'01',en:'Social Media<br>and Self-Image',ar:'السوشيال ميديا وصورة الذات',
+     line:'اللي بتشوفه على السوشيال ميديا نسخة مختارة من حياة حد، مش حياته كلها.',
+     words:['self-image · صورة الذات','curated reality · واقع مختار','comparison · مقارنة']},
+    {n:'02',en:'Exploring<br>Modern Lifestyles',ar:'أنماط الحياة الحديثة',
+     line:'نمط الحياة السريع بياخد من جسمك وعقلك أكتر مما بيدي.',
+     words:['sedentary · قليل الحركة','screen time · وقت الشاشة','balance · توازن']},
+    {n:'03',en:'Understanding<br>Mental Health',ar:'فهم الصحة النفسية',
+     line:'الصحة النفسية جزء من الصحة، مش رفاهية ولا وصمة.',
+     words:['well-being · العيش الجيد','resilience · القدرة على الرجوع','burnout · إنهاك']}
+  ];
+
+  var places=[{z:-820,side:-1},{z:-1660,side:1},{z:-2500,side:-1}];
+  places.forEach(function(p,i){
+    var L=LESSONS[i], x=p.side*(W-34), ry=-p.side*45*R;
+    plane('halo',680,500,x+p.side*10,-95,p.z,0,ry);
+    plane('pool',640,520,x*0.6,EYE-2,p.z,R*90,0);
+    var el=plane('frame',420,300,x,-42,p.z,0,ry,
+      '<div><div class="num">LESSON '+L.n+'</div><div class="en">'+L.en+'</div></div>'+
+      '<div class="ar">'+L.ar+'</div><div class="go">دوس تشوف الدرس ←</div>');
+    el.dataset.i=i; el.style.pointerEvents='auto'; el.style.cursor='pointer';
+  });
+
+  plane('engrave',720,40,W-34,-40,-1300,0,-45*R,'JUSTIFICATION · REASONING · EVIDENCE · REFLECT &amp; ACT');
+  plane('engrave',720,40,-W+34,-40,-2140,0,45*R,'THE LOST WORLD · حلم المغامرة · سرّ تشالنجر · اختيار البعثة');
+
+  plane('pool',600,600,0,EYE-2,-3050,R*90,0);
+  var plinth=plane('plinth',450,320,0,-55,-3050,0,0,
+    '<div class="k">PRACTICE · مش امتحان</div><div class="h">جرّب</div>'+
+    '<div class="s">سؤال واحد من الوحدة، وبعد ما تجاوب تعرف ليه.</div>');
+  plinth.style.pointerEvents='auto'; plinth.style.cursor='pointer';
+  plinth.dataset.practice='1';
+
+  var z=0, zTarget=0, ry=0, ryTarget=0, walking=false;
+  function apply(){ world.style.transform='translate3d(0,0,'+z.toFixed(2)+'px) rotateY('+ry.toFixed(2)+'deg)'; }
+  var rail=document.getElementById('rail').children;
+  function updateRail(){
+    var p=z/MAXZ;
+    for(var i=0;i<rail.length;i++){ rail[i].className=(p>=i*0.245)?'on':''; }
+  }
+  function loop(){
+    if(walking) zTarget=Math.min(MAXZ,zTarget+4.4);
+    z+=(zTarget-z)*0.10; ry+=(ryTarget-ry)*0.12;
+    apply(); updateRail();
+    requestAnimationFrame(loop);
+  }
+  apply(); requestAnimationFrame(loop);
+  setTimeout(function(){ zTarget=150; },140);
+  setTimeout(function(){ document.getElementById('hint').classList.add('off'); },3600);
+
+  var drag=false, ly=0, lx=0, moved=0, t0=0;
+  stage.addEventListener('pointerdown',function(e){
+    drag=true; ly=e.clientY; lx=e.clientX; moved=0; t0=Date.now(); walking=false; stage.style.cursor='grabbing';
+  });
+  stage.addEventListener('pointermove',function(e){
+    if(!drag) return;
+    var dy=e.clientY-ly, dx=e.clientX-lx;
+    ly=e.clientY; lx=e.clientX; moved+=Math.abs(dy)+Math.abs(dx);
+    zTarget=Math.max(0,Math.min(MAXZ,zTarget-dy*2.2));
+    ryTarget=Math.max(-13,Math.min(13,ryTarget+dx*0.09));
+    document.getElementById('hint').classList.add('off');
+  });
+  stage.addEventListener('pointerup',function(e){
+    drag=false; stage.style.cursor='grab';
+    if(moved<10 && Date.now()-t0<700){
+      var t=e.target.closest('[data-i],[data-practice]');
+      if(t){ if(t.dataset.practice) openPractice(); else openLesson(+t.dataset.i); }
+    }
+  });
+  stage.addEventListener('wheel',function(e){ zTarget=Math.max(0,Math.min(MAXZ,zTarget+e.deltaY*1.5)); e.preventDefault(); },{passive:false});
+  var walkBtn=document.getElementById('walk');
+  walkBtn.addEventListener('pointerdown',function(e){ e.preventDefault(); walking=true; document.getElementById('hint').classList.add('off'); });
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ walkBtn.addEventListener(ev,function(){ walking=false; }); });
+
+  var sheet=document.getElementById('sheet'), card=document.getElementById('card');
+  function openSheet(html){ card.innerHTML=html; sheet.classList.add('on');
+    var b=card.querySelector('.close'); if(b) b.onclick=closeSheet; }
+  function closeSheet(){ sheet.classList.remove('on'); }
+  sheet.addEventListener('click',function(e){ if(e.target===sheet) closeSheet(); });
+  window.addEventListener('keydown',function(e){ if(e.key==='Escape') closeSheet(); });
+
+  function openLesson(i){
+    var L=LESSONS[i];
+    openSheet('<div class="k">LESSON '+L.n+'</div><h2>'+L.en+'</h2><div class="ar">'+L.ar+'</div>'+
+      '<p>'+L.line+'</p><div class="words">'+L.words.map(function(w){return '<span>'+w+'</span>';}).join('')+'</div>'+
+      '<button class="close">تمام</button>');
+  }
+  function openPractice(){
+    openSheet('<div class="k">PRACTICE</div><h2>اختار الكلمة الصح</h2>'+
+      '<p dir="ltr" style="text-align:right">A ______ reality is not the same as a real life.</p>'+
+      '<div class="opts" id="opts">'+
+        '<button class="opt" data-o="0">curated</button>'+
+        '<button class="opt" data-o="1">sedentary</button>'+
+        '<button class="opt" data-o="2">trivial</button>'+
+      '</div><div id="fb"></div><button class="close">تمام</button>');
+    card.querySelectorAll('.opt').forEach(function(b){
+      b.onclick=function(){
+        var o=+b.dataset.o, fb=document.getElementById('fb');
+        card.querySelectorAll('.opt').forEach(function(x){x.classList.remove('ok','no');});
+        if(o===0){ b.classList.add('ok');
+          fb.innerHTML='<div class="why"><b>صح.</b> curated reality = النسخة اللي الناس بتختارها وتعرضها. sedentary = قليل الحركة. trivial = تافه، مش مهم.</div>'; }
+        else { b.classList.add('no'); card.querySelector('[data-o="0"]').classList.add('ok');
+          fb.innerHTML='<div class="why"><b>لأ.</b> الصح curated: الواقع المختار هو اللي حد بيختاره ويعرضه. اللي اخترته معناه حاجة تانية.</div>'; }
+      };
+    });
+  }
+})();
+</script>
+</body>
+</html>
