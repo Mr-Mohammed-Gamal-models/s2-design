@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4ead6">
+<title>الكوميك · Mohammed Gamal</title>
+<style>
+@font-face{font-family:Amiri;src:url(fonts/amiri.woff2)format('woff2');font-display:swap;font-weight:400}
+@font-face{font-family:Almarai;src:url(fonts/almarai-r.woff2)format('woff2');font-display:swap;font-weight:400}
+@font-face{font-family:Almarai;src:url(fonts/almarai-b.woff2)format('woff2');font-display:swap;font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{overflow-x:hidden;background:#f4ead6;color:#141118;font-family:Almarai,system-ui,sans-serif;
+ background-image:radial-gradient(#e2d5bb 1.1px,transparent 1.1px);background-size:11px 11px;
+ padding:0 0 calc(40px + env(safe-area-inset-bottom))}
+.hud{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+ padding:12px 14px;background:#f4ead6;border-bottom:3px solid #141118}
+.pill{font:700 13px/1 Almarai;color:#141118;text-decoration:none;border:3px solid #141118;border-radius:999px;
+ padding:9px 18px;background:#f5c142;box-shadow:3px 3px 0 #141118}
+.who{font:700 11px/1 Almarai;letter-spacing:.2em;text-transform:uppercase;direction:ltr}
+.wrap{max-width:600px;margin:0 auto;padding:18px 14px 0}
+.panel{position:relative;border:4px solid #141118;border-radius:6px;margin:0 0 20px;overflow:hidden;
+ background:#fffaf0;box-shadow:7px 7px 0 #141118;
+ opacity:0;transform:translateY(34px) rotate(var(--r,0deg)) scale(.97);
+ transition:opacity .55s ease,transform .6s cubic-bezier(.2,.9,.2,1)}
+.panel.in{opacity:1;transform:translateY(0) rotate(var(--r,0deg)) scale(1)}
+.panel .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;
+ border-bottom:4px solid #141118;padding:9px 12px;background:#f5c142;font:700 11px/1.3 Almarai;letter-spacing:.14em}
+.panel .cap b{font-weight:700}
+.panel .cap i{font-style:normal;font:400 13px/1 Amiri,serif;direction:ltr;letter-spacing:0}
+.body{padding:22px 18px 26px;position:relative}
+.halftone{position:absolute;inset:0;background-image:radial-gradient(#141118 1.2px,transparent 1.3px);background-size:8px 8px;opacity:.14;pointer-events:none}
+.splash{background:#e23b2e;color:#fffaf0}
+.splash .body{padding:34px 20px 30px;text-align:center;position:relative;z-index:2}
+.splash .num{font:400 15px/1 Amiri,serif;letter-spacing:.5em;opacity:.9}
+.splash h1{font:400 46px/1.05 Amiri,serif;margin:12px 0 8px;text-shadow:3px 3px 0 #141118}
+.splash .en{font:400 19px/1.3 Amiri,serif;direction:ltr;color:#ffe9b0;text-shadow:2px 2px 0 #141118}
+.splash .ar{font:700 15px/1.6 Almarai;margin-top:14px;color:#fff3dd}
+.bubble{position:relative;display:inline-block;background:#fffaf0;border:4px solid #141118;border-radius:18px;
+ padding:13px 16px;font:700 16px/1.5 Almarai;box-shadow:4px 4px 0 #141118;max-width:88%}
+.bubble:after{content:"";position:absolute;top:-19px;right:26px;width:0;height:0;
+ border:11px solid transparent;border-bottom-color:#141118;border-top:0}
+.bubble:before{content:"";position:absolute;top:-13px;right:29px;width:0;height:0;
+ border:8px solid transparent;border-bottom-color:#fffaf0;border-top:0;z-index:2}
+.bubble.down:after{top:auto;bottom:-19px;border-top-color:#141118;border-bottom:0}
+.bubble.down:before{top:auto;bottom:-13px;border-top-color:#fffaf0;border-bottom:0}
+.bubble.think{border-style:dashed;border-radius:26px}
+.bubble small{display:block;font:400 13px/1.5 Amiri,serif;direction:ltr;margin-top:4px;color:#6b5f52}
+.phone{width:150px;height:250px;margin:8px auto 34px;border:5px solid #141118;border-radius:22px;background:#141118;
+ position:relative;box-shadow:9px 9px 0 rgba(20,17,24,.22);transform:rotate(-4deg)}
+.phone .scr{position:absolute;inset:9px 8px;border-radius:12px;overflow:hidden;background:#1b1a2a}
+.phone .scr i{display:block;height:34px;margin:7px;border-radius:8px;background:linear-gradient(135deg,#4a6cf7,#a24bd8)}
+.phone .scr i:nth-child(2){background:linear-gradient(135deg,#f0764a,#c62e6e)}
+.phone .scr i:nth-child(3){background:linear-gradient(135deg,#2ec4a6,#2a6fd6)}
+.phone .glow{position:absolute;inset:-40px;background:radial-gradient(circle,rgba(240,230,200,.55),transparent 66%);z-index:-1}
+.dark{background:#191624;color:#f4ead6}
+.dark .body{background:radial-gradient(90% 70% at 50% 20%,#2a2440,#141118)}
+.dark .bubble{background:#f4ead6;color:#141118}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.split>div{padding:18px 12px;text-align:center;border-left:4px solid #141118}
+.split>div:last-child{border-left:0}
+.split h3{font:700 13px/1.4 Almarai;margin-bottom:10px}
+.split .fake{background:#f5c142}
+.split .real{background:#fffaf0}
+.mini{aspect-ratio:3/4;border:4px solid #141118;border-radius:10px;margin:0 auto 10px;max-width:110px;
+ background:linear-gradient(160deg,#8a5cf6,#3f2bb8);position:relative;overflow:hidden}
+.mini:after{content:"";position:absolute;left:10%;right:10%;bottom:12%;height:7px;border-radius:7px;background:rgba(255,255,255,.7);box-shadow:0 -14px 0 rgba(255,255,255,.45)}
+.mini.plain{background:#e6dcc6}
+.mini.plain:after{background:rgba(20,17,24,.35);box-shadow:0 -14px 0 rgba(20,17,24,.2)}
+.split p{font:400 12px/1.5 Almarai;color:#4a4136}
+.jre{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;gap:12px;margin-top:6px}
+.jre div{border:4px solid #141118;border-radius:12px;padding:12px 10px;background:#fffaf0;box-shadow:4px 4px 0 #141118;text-align:center}
+.jre em{display:block;font:400 15px/1 Amiri,serif;direction:ltr;color:#e23b2e;margin-bottom:6px}
+.jre p{font:700 13px/1.4 Almarai}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center}
+.words span{border:3px solid #141118;border-radius:999px;padding:6px 11px;font:400 12px/1 Almarai;background:#f5c142}
+.words span b{font-family:Amiri,serif;direction:ltr;font-size:13px}
+.stamp{position:absolute;top:14px;left:14px;border:3px solid #141118;border-radius:4px;padding:5px 8px;
+ font:700 10px/1 Almarai;letter-spacing:.16em;background:#fffaf0;transform:rotate(-6deg);z-index:3}
+.foot{text-align:center;padding:26px 16px 0;font:400 12px/1.9 Almarai;color:#6b5f52}
+.foot b{display:block;font:400 17px/1 Amiri,serif;color:#141118;margin-top:6px;letter-spacing:.04em}
+.up{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;
+ font:700 12px/1 Almarai;border:3px solid #141118;border-radius:999px;padding:9px 16px;background:#fffaf0;
+ box-shadow:3px 3px 0 #141118;transition:opacity .4s}
+</style>
+</head>
+<body>
+<div class="hud"><a class="pill" href="index.html">تغيير</a><div class="who">Mohammed Gamal</div></div>
+
+<div class="wrap">
+
+  <div class="panel splash in" style="--r:-1.2deg">
+    <div class="halftone"></div>
+    <div class="body">
+      <div class="num">UNIT 01</div>
+      <h1>الوحدة الأولى</h1>
+      <div class="en">Living Well in a<br>Complex World</div>
+      <div class="ar">إنك تعيش كويس في عالم معقّد، دي مهارة بتتعلمها</div>
+    </div>
+  </div>
+
+  <div class="panel dark" style="--r:1deg">
+    <div class="cap"><b>LESSON 01</b><i>Social Media and Self-Image</i></div>
+    <div class="body">
+      <div class="phone"><div class="glow"></div><div class="scr"><i></i><i></i><i></i></div></div>
+      <div class="bubble">شوفوا حياتي! كلها سفر وضحك ومفيش مشاكل.<small>self-image · صورة الذات</small></div>
+      <div class="bubble think" style="margin-top:26px">وأنا ليه حياتي مش زي كده؟</div>
+    </div>
+  </div>
+
+  <div class="panel" style="--r:-.8deg">
+    <div class="cap"><b>LESSON 02</b><i>Exploring Modern Lifestyles</i></div>
+    <div class="split">
+      <div class="fake">
+        <h3>على الشاشة</h3>
+        <div class="mini"></div>
+        <p>صورة مختارة، إضاءة، وفلاتر</p>
+      </div>
+      <div class="real">
+        <h3>في الحقيقة</h3>
+        <div class="mini plain"></div>
+        <p>يوم عادي، مذاكرة، ونوم متأخر</p>
+      </div>
+    </div>
+    <div class="body" style="padding-top:16px">
+      <div class="bubble">اللي بتشوفه ده واقع منسّق، مش حياة حقيقية.<small>curated reality · واقع منسّق</small></div>
+    </div>
+  </div>
+
+  <div class="panel dark" style="--r:.9deg">
+    <div class="cap"><b>LESSON 03</b><i>Understanding Mental Health</i></div>
+    <div class="body" style="padding:26px 18px 30px">
+      <div class="bubble">قعدتي على الشاشة بقت كتير، وبقيت حاسس إني مش قادر أبدأ حاجة.</div>
+      <div class="bubble think" style="margin-top:24px;background:#f5c142">ده اسمه إنهاك، وليه حل. أول خطوة إنك تسميه.<small>burnout · إنهاك</small></div>
+      <div class="words"><span><b>resilience</b> · مرونة نفسية</span><span><b>screen time</b> · وقت الشاشة</span></div>
+    </div>
+  </div>
+
+  <div class="panel" style="--r:-1deg">
+    <div class="cap"><b>REFLECT AND ACT</b><i>JRE+</i></div>
+    <div class="body">
+      <div class="bubble down" style="margin-bottom:18px">طيب إزاي تعرف إن حياة حد على السوشيال ميديا مش حقيقية؟</div>
+      <div class="jre">
+        <div><em>Justification</em><p>إيه رأيك؟</p></div>
+        <div><em>Reasoning</em><p>ليه؟</p></div>
+        <div><em>Evidence</em><p>إيه الدليل من الدرس؟</p></div>
+        <div><em>Reflect and Act</em><p>هتعمل إيه بعد كده؟</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    محتوى الوحدة الأولى · Unit 01<br>
+    نماذج تصميم، مش امتحانات ومفيش درجات
+    <b>Mohammed Gamal</b>
+  </div>
+</div>
+
+<div class="up" id="up">اسحب · فيه بانلز تحت</div>
+
+<script>
+var ps=[].slice.call(document.querySelectorAll('.panel'));
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.16,rootMargin:'0px 0px -8% 0px'});
+  ps.forEach(function(p,i){ if(i>0) p.classList.remove('in'); io.observe(p); });
+}else{ ps.forEach(function(p){p.classList.add('in')}); }
+var up=document.getElementById('up');
+function h(){ up.style.opacity = window.scrollY>60 ? '0' : '1'; }
+window.addEventListener('scroll',h,{passive:true}); h();
+setTimeout(function(){up.style.opacity='0'},4500);
+</script>
+</body>
+</html>
